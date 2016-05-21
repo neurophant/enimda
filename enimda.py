@@ -18,7 +18,7 @@ DETECTED_BORDERED_PATH = './images/detected/bordered'   # Bordered results
 # image has border on the particular side
 # Make it lower to exclude monotone cases and higher to crop every image which
 # has real content
-MEDIAN = 0.3
+MEDIAN = 0.5
 
 
 # Source files - clear and bordered, sorted alphabetically
@@ -47,7 +47,8 @@ def entropy(signal):
     """
     Calculate entropy for 1D array
     """
-    propab = [np.size(signal[signal == i]) / (1.0 * len(signal))
+    signal = np.array(signal)
+    propab = [np.size(signal[signal == i]) / (1.0 * signal.size)
               for i in list(set(signal))]
     return np.sum([p * np.log2(1.0 / p) for p in propab])
 
@@ -69,7 +70,9 @@ def scan(im):
         lower = tuple(im.getpixel((x, y))
                       for x in range(w)
                       for y in range(center, 2 * center))
-        diff = entropy(upper) / entropy(lower)
+        eu = entropy(upper)
+        el = entropy(lower)
+        diff = eu / el if el != 0.0 else eu - el
         if center_ is None or diff_ is None:
             center_ = center
             diff_ = diff
@@ -88,7 +91,9 @@ def scan(im):
         lower = tuple(im.getpixel((x, y))
                       for x in range(w - 2 * center, w - center)
                       for y in range(h))
-        diff = entropy(upper) / entropy(lower)
+        eu = entropy(upper)
+        el = entropy(lower)
+        diff = eu / el if el != 0.0 else eu - el
         if center_ is None or diff_ is None:
             center_ = center
             diff_ = diff
@@ -107,7 +112,9 @@ def scan(im):
         lower = tuple(im.getpixel((x, y))
                       for x in range(w)
                       for y in range(h - 2 * center, h - center))
-        diff = entropy(upper) / entropy(lower)
+        eu = entropy(upper)
+        el = entropy(lower)
+        diff = eu / el if el != 0.0 else eu - el
         if center_ is None or diff_ is None:
             center_ = center
             diff_ = diff
@@ -126,7 +133,9 @@ def scan(im):
         lower = tuple(im.getpixel((x, y))
                       for x in range(center, 2 * center)
                       for y in range(h))
-        diff = entropy(upper) / entropy(lower)
+        eu = entropy(upper)
+        el = entropy(lower)
+        diff = eu / el if el != 0.0 else eu - el
         if center_ is None or diff_ is None:
             center_ = center
             diff_ = diff
