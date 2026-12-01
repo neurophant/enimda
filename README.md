@@ -15,8 +15,8 @@ background colour, animated GIFs are supported.
 
 ## Requirements
 
-Python 3.11 or newer, [numpy](https://pypi.org/project/numpy/) and
-[Pillow](https://pypi.org/project/Pillow/).
+Python 3.11 or newer, [numpy](https://pypi.org/project/numpy/) 2.4 or
+newer and [Pillow](https://pypi.org/project/Pillow/) 13.0 or newer.
 
 ## Setup
 
