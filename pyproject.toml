@@ -1,0 +1,86 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "enimda"
+version = "3.0.0"
+description = "Entropy-based image border detection"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Anton Smolin" }]
+keywords = [
+    "image",
+    "border",
+    "frame",
+    "whitespace",
+    "detection",
+    "entropy",
+    "trim",
+    "autocrop",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+    "Topic :: Multimedia :: Graphics",
+    "Topic :: Scientific/Engineering :: Image Processing",
+]
+dependencies = [
+    "numpy>=1.26",
+    "Pillow>=10.4",
+]
+
+[project.urls]
+Homepage = "https://github.com/neurophant/enimda"
+Repository = "https://github.com/neurophant/enimda"
+Changelog = "https://github.com/neurophant/enimda/blob/master/CHANGELOG.md"
+Issues = "https://github.com/neurophant/enimda/issues"
+
+# tools to develop, test and release enimda: pip install --group dev -e .
+[dependency-groups]
+dev = [
+    "build==1.6.1",
+    "pytest==9.2.0",
+    "ruff==0.17.6",
+    "twine==7.0.0",
+]
+
+[tool.setuptools]
+packages = ["enimda"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 79
+
+[tool.ruff.lint]
+select = [
+    "A",
+    "B",
+    "C4",
+    "E",
+    "F",
+    "I",
+    "PIE",
+    "PT",
+    "RET",
+    "RUF",
+    "SIM",
+    "UP",
+    "W",
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["enimda"]

@@ -1,9 +1,19 @@
 *.py[co]
 __pycache__
 .env
+.venv
 build/
 dist/
 *.egg-info/
 htmlcov
 .coverage
+.pytest_cache/
+.ruff_cache/
 .cache
+
+# update plan, a working document
+/UPDATE-PLAN.md
+
+# punchtape zone
+/.punchtape/
+/AGENTS.md
